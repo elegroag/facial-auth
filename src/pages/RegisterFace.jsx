@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { Container, Form, Button, Alert, Spinner, Image, Row, Col } from 'react-bootstrap';
+import { Container, Form, Button, Alert, Spinner, Image, Row, Col, ListGroup } from 'react-bootstrap';
 import Webcam from 'react-webcam';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const videoConstraints = {
   width: 400,
@@ -50,7 +51,14 @@ function RegisterFace() {
       const res = await axios.post('http://localhost:5000/api/register', formData);
       setResult({ success: true, message: res.data.message });
       setName('');
-      setScreenshot(null); // Limpiar después del éxito
+      setScreenshot(null);
+
+      const navigate = useNavigate();
+      setTimeout(() => {
+        
+        navigate('/login');
+      }, 2000); // Redirige después de 2 segundos
+
     } catch (err) {
       setResult({
         success: false,
@@ -75,51 +83,64 @@ function RegisterFace() {
             onChange={(e) => setName(e.target.value)}
           />
         </Form.Group>
-
-        <Row className="justify-content-center mt-3">
-          <Col>
-            {!screenshot ? (
-              <>
-                <Webcam
-                  audio={false}
-                  height={300}
-                  ref={webcamRef}
-                  screenshotFormat="image/jpeg"
-                  width={400}
-                  videoConstraints={videoConstraints}
-                />
-                <Form.Group>
-                  <Button className="mt-2" onClick={handleCapture}>
-                    Capturar rostro
-                  </Button>
-                </Form.Group>
-              </>
-            ) : (
-              <>
-                <h6 className="mt-2">Vista previa</h6>
-                <Image src={screenshot} thumbnail height={300} width={400} />
-                <div className="mt-2">
-                  <Button
-                    className="me-2"
-                    variant="success"
-                    onClick={handleRegister}
-                    disabled={loading}
-                  >
-                    {loading ? (
-                      <Spinner animation="border" size="sm" />
-                    ) : (
-                      'Confirmar y registrar'
-                    )}
-                  </Button>
-                  <Button variant="secondary" onClick={handleRetry}>
-                    Reintentar
-                  </Button>
-                </div>
-              </>
-            )}
-          </Col>
-        </Row>
       </Form>
+
+      {!screenshot && (
+        <>
+          <h5 className="mt-4">📋 Recomendaciones antes de capturar</h5>
+          <ListGroup className="mb-3">
+            <ListGroup.Item>📌 Ubica tu cara en el centro de la cámara</ListGroup.Item>
+            <ListGroup.Item>💡 Usa buena iluminación frontal (evita luz detrás)</ListGroup.Item>
+            <ListGroup.Item>😐 Mantén una expresión neutra y mira al frente</ListGroup.Item>
+            <ListGroup.Item>🧢 Evita objetos que oculten el rostro (gorras, gafas oscuras)</ListGroup.Item>
+            <ListGroup.Item>👤 Solo una persona debe aparecer en la imagen</ListGroup.Item>
+          </ListGroup>
+        </>
+      )}
+
+      <Row>
+        <Col>
+          {!screenshot ? (
+            <>
+              <Webcam
+                audio={false}
+                height={300}
+                ref={webcamRef}
+                screenshotFormat="image/jpeg"
+                width={400}
+                videoConstraints={videoConstraints}
+              />
+              <Form.Group>
+                <Button className="mt-2" onClick={handleCapture}>
+                  Capturar rostro
+                </Button>
+              </Form.Group>
+            </>
+          ) : (
+            <>
+              <h6 className="mt-3">📸 Vista previa</h6>
+              <Image src={screenshot} thumbnail height={300} width={400} />
+              <div className="mt-2">
+                <Button
+                  className="me-2"
+                  variant="success"
+                  onClick={handleRegister}
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <Spinner animation="border" size="sm" />
+                  ) : (
+                    'Confirmar y registrar'
+                  )}
+                </Button>
+                <Button variant="secondary" onClick={handleRetry}>
+                  Reintentar
+                </Button>
+              </div>
+            </>
+          )}
+        </Col>
+      </Row>
 
       {result && (
         <Alert className="mt-4" variant={result.success ? 'success' : 'danger'}>
