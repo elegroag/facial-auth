@@ -1,12 +1,49 @@
-# React + Vite
+## 🔧 Instalación de dependencias en Fedora 42
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ejecuta en terminal:
 
-Currently, two official plugins are available:
+```bash
+pip install face_recognition opencv-python
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Estas son necesarias para compilar `dlib` y manejar imágenes.
 
-## Expanding the ESLint configuration
+```bash
+sudo dnf install cmake gcc-c++ make
+sudo dnf install python3-devel
+sudo dnf install blas-devel lapack-devel
+sudo dnf install libX11-devel gtk3-devel
+sudo dnf install openblas-devel
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🔁 Estructura recomendada
+Vamos a separar las rutas usando React Router:
+
+```sh
+css
+Copiar
+Editar
+src/
+├── App.jsx
+├── pages/
+│   ├── RegisterFace.jsx
+│   └── WebcamAuth.jsx
+```
+
+## 📦 Instalación de `face_recognition`
+
+Una vez instaladas las dependencias, haz:
+
+```bash
+pip install --upgrade pip setuptools wheel
+pip install dlib
+pip install face_recognition
+```
+
+### 💡 Resultado visual
+```bash
+python backend/app.py
+
+# y en otro bash 
+pnpm run dev
+```
